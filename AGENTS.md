@@ -29,3 +29,13 @@ Companions of `mongomigrations.core`:
 
 When you change a contract shared with a companion (API, package, model files, fixtures, deploy order), check that repo too and update `../company/docs/products.json` if the link itself changes.
 <!-- company-products:end -->
+
+## Worktrees and cleanup
+
+Follow [Task cleanup](https://github.com/fintermobilityas/company/blob/main/AGENTS.md#task-cleanup) in the company instructions. An agent always cleans up after itself: a task is not complete while its worktree, its build output or a process that it started remains.
+
+- Make a task worktree from a freshly fetched default branch in `../mongomigrations.core-wt/<task>` beside the checkout, unless this file names another place. Do not change the shared checkout, and do not put a worktree in a scratchpad, `/tmp` or `/var/tmp`.
+- When the pull request merges, or the task ends without one, remove the worktree with `git worktree remove` (without `--force`), its build output (`bin/`, `obj/`, `build/`) and the local branch, in the same run. First check that the work is merged or pushed and that no build, app or check still uses it.
+- Before you hand back, run `git worktree list` and `git worktree prune`, and remove each of your worktrees that is done.
+- Stop each process that you started: a dev server, a browser, a test container or a local service.
+- Ask the person before you delete anything that holds data, such as a database volume or a cache with real data.
