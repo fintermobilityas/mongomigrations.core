@@ -31,4 +31,4 @@ When you change a contract shared with a companion (API, package, model files, f
 Follow [Task cleanup](https://github.com/fintermobilityas/company/blob/main/AGENTS.md#task-cleanup).
 
 - Task worktrees: `../mongomigrations.core-wt/<task>`.
-- Build output: `bin/`, `obj/`, `build/`.
+- Build output: `bin/`, `obj/`, `build/`, `nupkgs/`.
